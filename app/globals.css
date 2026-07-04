@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode */
+  --canvas: 255 255 255;
+  --surface: 247 247 247;
+  --surface-2: 235 235 238;
+  --ink: 17 17 17;
+  --muted: 141 141 145;
+  --line: 227 227 229;
+  --danger: 214 48 39;
+  --glow: 255 255 255;
+}
+
+.dark {
+  /* Dark mode — deep black, premium feel */
+  --canvas: 0 0 0;
+  --surface: 14 14 14;
+  --surface-2: 26 26 26;
+  --ink: 245 245 245;
+  --muted: 100 100 105;
+  --line: 32 32 32;
+  --danger: 255 69 58;
+  --glow: 255 255 255;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background-color: rgb(var(--ink) / 0.15);
+}
+
+/* ─── Markdown ─────────────────────────────────────────── */
+.markdown-body h1 { @apply text-2xl font-semibold mt-5 mb-2; }
+.markdown-body h2 { @apply text-xl font-semibold mt-4 mb-2; }
+.markdown-body h3 { @apply text-lg font-semibold mt-3 mb-1.5; }
+.markdown-body h4 { @apply text-base font-semibold mt-3 mb-1; }
+.markdown-body h5 { @apply text-sm font-semibold uppercase tracking-wide text-muted mt-3 mb-1; }
+.markdown-body p { @apply text-[15px] leading-relaxed mb-3; }
+.markdown-body ul { @apply list-disc pl-5 mb-3 space-y-1; }
+.markdown-body ol { @apply list-decimal pl-5 mb-3 space-y-1; }
+.markdown-body strong { @apply font-semibold; }
+.markdown-body em { @apply italic; }
+.markdown-body del { @apply line-through opacity-70; }
+.markdown-body code {
+  @apply font-mono text-[13px] px-1.5 py-0.5 rounded-md bg-surface-2;
+}
+.markdown-body pre {
+  @apply font-mono text-[13px] p-4 rounded-card bg-surface-2 overflow-x-auto mb-3;
+}
+.markdown-body pre code { @apply bg-transparent p-0; }
+.markdown-body blockquote {
+  @apply border-l-2 border-line pl-3 italic text-muted mb-3;
+}
+
+/* ─── Swipe rows ───────────────────────────────────────── */
+.swipe-row {
+  touch-action: pan-y;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ─── Focus ring ────────────────────────────────────────── */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(var(--canvas)), 0 0 0 4px rgb(var(--ink) / 0.5);
+}
+
+/* ─── Card hover lift ───────────────────────────────────── */
+.card-lift {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+}
+
+/* ─── Subtle glow on active nav items ──────────────────── */
+.nav-glow {
+  position: relative;
+}
+.nav-glow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: rgb(var(--glow) / 0.08);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.nav-glow:hover::after {
+  opacity: 1;
+}
+
+/* ─── Frosted glass ─────────────────────────────────────── */
+.glass {
+  background: rgb(var(--surface) / 0.8);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+/* ─── Input reset ───────────────────────────────────────── */
+input, textarea, select {
+  color: rgb(var(--ink));
+  background: transparent;
+}
+
+/* ─── Mobile bottom bar active dot indicator ────────────── */
+.tab-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgb(var(--ink));
+  transition: transform 200ms ease, opacity 200ms ease;
+}
